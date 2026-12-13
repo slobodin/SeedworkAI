@@ -22,10 +22,15 @@ UBotCheatManagerExtension::UBotCheatManagerExtension()
 
 AAIController* UBotCheatManagerExtension::AddBot()
 {
+    return AddBotWithInitialization([](AAIController*) {});
+}
+
+AAIController* UBotCheatManagerExtension::AddBotWithInitialization(TFunctionRef<void(AAIController*)> initialize)
+{
 #if WITH_SERVER_CODE && UE_WITH_CHEAT_MANAGER
     if (auto botComponent = GetBotComponent())
     {
-        return botComponent->Cheat_AddBot();
+        return botComponent->Cheat_AddBot(initialize);
     }
 #endif
     return nullptr;

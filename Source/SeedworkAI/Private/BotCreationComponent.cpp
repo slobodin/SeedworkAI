@@ -31,6 +31,11 @@ UBotCreationComponent::UBotCreationComponent()
 
 AAIController* UBotCreationComponent::SpawnOneBot()
 {
+    return SpawnBotWithInitialization([](AAIController*) {});
+}
+
+AAIController* UBotCreationComponent::SpawnBotWithInitialization(TFunctionRef<void(AAIController*)> initialize)
+{
     int32 idx = URandom::Shared().IntegerInRange(1, 100);
 
     FActorSpawnParameters spawnInfo;
@@ -39,10 +44,9 @@ AAIController* UBotCreationComponent::SpawnOneBot()
     spawnInfo.ObjectFlags |= RF_Transient;
     spawnInfo.NameMode = FActorSpawnParameters::ESpawnActorNameMode::Requested;
     spawnInfo.Name = *FString::Printf(TEXT("BotController_%d"), idx);
-    spawnInfo.CustomPreSpawnInitialization = [](AActor* actor)
+    spawnInfo.CustomPreSpawnInitialization = [&initialize](AActor* actor)
     {
-        // TODO: custom initialization if required.
-        // CastChecked<ANPCAIController>(actor)->BackendPlayerId = botData.PlayerId;
+        initialize(CastChecked<AAIController>(actor));
     };
 
     auto botController = GetWorld()->SpawnActor<AAIController>(BotControllerClass, FVector::ZeroVector, FRotator::ZeroRotator, spawnInfo);

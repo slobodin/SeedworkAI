@@ -21,6 +21,8 @@ public:
     UFUNCTION(Exec, BlueprintAuthorityOnly)
     AAIController* AddBot();
 
+    AAIController* AddBotWithInitialization(TFunctionRef<void(AAIController*)> initialize);
+
     // Removes a bot player
     UFUNCTION(Exec, BlueprintAuthorityOnly)
     void RemoveBot();

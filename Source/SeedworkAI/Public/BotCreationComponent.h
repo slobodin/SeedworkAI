@@ -19,7 +19,10 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly)
     AAIController* SpawnOneBot();
 
-    /** Deletes the last created bot if possible.. */
+    UFUNCTION(BlueprintAuthorityOnly)
+    AAIController* SpawnBotWithInitialization(TFunctionRef<void(AAIController*)> initialize);
+
+    /** Deletes the last created bot if possible. */
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly)
     void RemoveOneBot();
 
@@ -28,7 +31,7 @@ public:
     void RemoveBot(AAIController* bot);
 
 #if WITH_SERVER_CODE
-    AAIController* Cheat_AddBot() { return SpawnOneBot(); }
+    AAIController* Cheat_AddBot(TFunctionRef<void(AAIController*)> initialize) { return SpawnBotWithInitialization(initialize); }
     void Cheat_RemoveBot() { RemoveOneBot(); }
     void Cheat_RemoveBot(AAIController* bot) { RemoveBot(bot); }
 #endif
