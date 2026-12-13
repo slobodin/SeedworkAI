@@ -19,7 +19,6 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly)
     AAIController* SpawnOneBot();
 
-    UFUNCTION(BlueprintAuthorityOnly)
     AAIController* SpawnBotWithInitialization(TFunctionRef<void(AAIController*)> initialize);
 
     /** Deletes the last created bot if possible. */
