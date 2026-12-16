@@ -25,7 +25,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly)
     void RemoveOneBot();
 
-    /** Deletes the given bot if this component created it. */
+    /** Deletes the given bot, which this component must have created. */
     UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly)
     void RemoveBot(AAIController* bot);
 

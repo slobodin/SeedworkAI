@@ -80,7 +80,9 @@ void UBotCreationComponent::RemoveOneBot()
 
 void UBotCreationComponent::RemoveBot(AAIController* bot)
 {
-    if (SpawnedBotList.RemoveSwap(bot) == 0 || !bot)
+    // Also drops entries of bots destroyed elsewhere, which are null by now.
+    const bool bSpawnedHere = SpawnedBotList.RemoveSwap(bot) > 0;
+    if (!bot || !ensureMsgf(bSpawnedHere, TEXT("%s was not spawned by this component."), *bot->GetName()))
     {
         return;
     }
@@ -97,6 +99,12 @@ void UBotCreationComponent::RemoveBot(AAIController* bot)
 #else
 
 AAIController* UBotCreationComponent::SpawnOneBot()
+{
+    checkNoEntry();
+    return nullptr;
+}
+
+AAIController* UBotCreationComponent::SpawnBotWithInitialization(TFunctionRef<void(AAIController*)> initialize)
 {
     checkNoEntry();
     return nullptr;
